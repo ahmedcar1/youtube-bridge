@@ -253,3 +253,12 @@ def bridge_openapi():
 
 original_openapi = app.openapi
 app.openapi = bridge_openapi
+
+from fastapi.responses import PlainTextResponse
+
+@app.get("/.well-known/muse-challenge/{token}", response_class=PlainTextResponse, include_in_schema=False)
+async def muse_challenge(token: str):
+    if token == "afe30248b910d4f71c0d36333337ca72f7bacbe244c3ce0c1cad5c20a0212ec1":
+        return f"muse-challenge={token}"
+    from fastapi import HTTPException
+    raise HTTPException(status_code=404, detail="Not found")
